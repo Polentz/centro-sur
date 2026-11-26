@@ -1,5 +1,8 @@
 html {
     font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 html,
@@ -23,6 +26,9 @@ a {
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
     cursor: pointer;
+    -webkit-transition:
+        background-size 0.2s cubic-bezier(0.65, 0, 0.35, 1),
+        color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
     transition:
         background-size 0.2s cubic-bezier(0.65, 0, 0.35, 1),
         color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
@@ -79,6 +85,7 @@ a:focus-visible {
     grid-template-columns: repeat(2, 1fr);
     align-items: center;
     align-content: center;
+    -webkit-column-gap: 144px;
     -moz-column-gap: 144px;
     column-gap: 144px;
     padding: 0 64px;
@@ -143,6 +150,7 @@ a:focus-visible {
     }
 
     .section {
+        -webkit-column-gap: 112px;
         -moz-column-gap: 112px;
         column-gap: 112px;
         padding: 0 32px;
@@ -213,6 +221,7 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     a {
+        -webkit-transition: none;
         transition: none;
     }
 }

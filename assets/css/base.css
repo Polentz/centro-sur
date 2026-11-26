@@ -157,6 +157,9 @@ table {
 
 html {
     box-sizing: border-box;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 :after,
@@ -205,6 +208,9 @@ input {
 }
 
 button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -221,6 +227,9 @@ select:focus-within,
 select:focus-visible,
 select:target,
 select:visited {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
     background: transparent;
     border: none;
     outline: none;

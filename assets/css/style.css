@@ -1,5 +1,8 @@
 html {
     font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 html,
@@ -191,7 +194,8 @@ a:focus-visible {
     min-width: 80px;
     max-width: 80px;
     height: auto;
-    object-fit: cover;
+    -o-object-fit: cover;
+       object-fit: cover;
     aspect-ratio: 1 / 1;
     stroke: var(--color-black);
     stroke-width: 2px;
@@ -364,8 +368,9 @@ a:focus-visible {
 }
 
 .slideshow-media {
-    justify-self: center;
     width: 100%;
+    justify-self: center;
+    overflow: hidden;
 }
 
 .slideshow-media svg,
@@ -708,6 +713,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     gap: 24px;
     overflow-x: scroll;
     scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 .index-gallery::-webkit-scrollbar {
@@ -722,6 +728,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     .index-gallery.is-dragging {
         cursor: grabbing;
         -webkit-user-select: none;
+        -moz-user-select: none;
         user-select: none;
     }
 }
@@ -1170,7 +1177,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     }
 
     .slideshow-banner-track {
-        animation: none;
+    animation: none;
     }
 
     .slideshow-banner-group[aria-hidden] {
