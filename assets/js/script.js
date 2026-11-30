@@ -889,6 +889,20 @@ const slideshowBanner = () => {
     });
 };
 
+const hideNavOnScroll = () => {
+    const nav = document.querySelector(".nav");
+    if (!nav) return;
+
+    ScrollTrigger.create({
+        start: 0,
+        end: "max",
+        onUpdate: (self) => {
+            const hide = self.direction === 1 && self.scroll() > 80;
+            nav.classList.toggle("nav-hidden", hide);
+        },
+    });
+};
+
 history.scrollRestoration = "manual";
 
 documentHeight();
@@ -901,5 +915,6 @@ accordion();
 gallery();
 sectionGallery();
 slideshow();
+hideNavOnScroll();
 
 window.addEventListener("resize", documentHeight);
