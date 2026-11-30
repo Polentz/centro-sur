@@ -336,6 +336,10 @@ a:focus-visible {
     align-items: center;
 }
 
+.slideshow-section.is-collapsed+.section {
+    padding-top: 216px;
+}
+
 .slideshow-frame {
     position: relative;
     width: calc(100% - 128px);
@@ -968,6 +972,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
 
     .nav {
         padding: 16px 24px;
+        transition-delay: 0s;
     }
 
     .section {
@@ -979,7 +984,8 @@ body:has(.slideshow-banner:not([hidden])) .menu {
         padding: 64px 24px;
     }
 
-    .section:first-of-type {
+    .section:first-of-type,
+    .slideshow-section.is-collapsed+.section {
         padding-top: 200px;
     }
 

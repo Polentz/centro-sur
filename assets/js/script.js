@@ -855,6 +855,7 @@ const slideshowBanner = () => {
         };
 
         const collapse = (animate = true) => {
+            section.classList.add("is-collapsed");
             section.style.display = "none";
             showBanner(animate);
             refresh();
@@ -865,6 +866,7 @@ const slideshowBanner = () => {
                 banner.hidden = true;
                 document.documentElement.style.removeProperty("--banner-height");
                 section.style.display = "";
+                section.classList.remove("is-collapsed");
                 refresh();
                 const smoother = window.ScrollSmoother?.get();
                 if (smoother) smoother.scrollTo(section, true, "center center");
@@ -897,7 +899,7 @@ const hideNavOnScroll = () => {
         start: 0,
         end: "max",
         onUpdate: (self) => {
-            const hide = self.direction === 1 && self.scroll() > 80;
+            const hide = self.direction === 1 && self.scroll() > 40;
             nav.classList.toggle("nav-hidden", hide);
         },
     });
