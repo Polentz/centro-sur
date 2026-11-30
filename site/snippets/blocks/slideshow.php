@@ -5,7 +5,7 @@ if ($items->isEmpty())
 
 $total = $items->count();
 $slideshow = $total > 1;
-$autoplay = (int) $block->autoplay()->value();
+$autoplay = (int) $block->shared('autoplay')->value();
 ?>
 <section class="section slideshow-section">
     <div class="slideshow-frame" <?php if ($slideshow): ?> data-slideshow<?= $autoplay ? ' data-autoplay="' . $autoplay * 1000 . '"' : '' ?> role="region" aria-roledescription="carousel" aria-label="<?= t('slideshow.label') ?>" <?php endif ?>>
@@ -17,8 +17,8 @@ $autoplay = (int) $block->autoplay()->value();
         <div class="slideshow-slides">
             <?php foreach ($items->values() as $i => $item): ?>
                 <?php
-                $image = $item->image()->toFile();
-                $url = $item->link()->isNotEmpty() ? $item->link()->toUrl() : null;
+                $image = $item->shared('image')->toFile();
+                $url = $item->shared('link')->isNotEmpty() ? $item->shared('link')->toUrl() : null;
                 $external = $url && !str_starts_with($url, $site->url()) && !str_starts_with($url, 'mailto:');
                 ?>
                 <article
@@ -76,7 +76,7 @@ $autoplay = (int) $block->autoplay()->value();
                 <ul class="slideshow-banner-group" <?= $copy ? 'aria-hidden="true"' : '' ?>>
                     <?php foreach ($items->values() as $item): ?>
                         <?php
-                        $url = $item->link()->isNotEmpty() ? $item->link()->toUrl() : null;
+                        $url = $item->shared('link')->isNotEmpty() ? $item->shared('link')->toUrl() : null;
                         $external = $url && !str_starts_with($url, $site->url()) && !str_starts_with($url, 'mailto:');
                         ?>
                         <li class="slideshow-banner-item">

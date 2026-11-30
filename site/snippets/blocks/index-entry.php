@@ -1,7 +1,7 @@
 <?php
 $panelId = 'index-panel-' . $block->id();
-$illustrations = $block->illustration()->toFiles();
-$attachments = $block->attachments()->toFiles();
+$illustrations = $block->shared('illustration')->toFiles();
+$attachments = $block->shared('attachments')->toFiles();
 ?>
 
 <li class="index-item">
@@ -24,11 +24,11 @@ $attachments = $block->attachments()->toFiles();
                         <?= $block->description()->kt() ?>
                     </div>
                 <?php endif ?>
-                <?php if ($block->link()->isNotEmpty() || $attachments->isNotEmpty()): ?>
+                <?php if ($block->shared('link')->isNotEmpty() || $attachments->isNotEmpty()): ?>
                     <ul class="index-links">
-                        <?php if ($block->link()->isNotEmpty()): ?>
-                            <li><a href="<?= $block->link()->esc('attr') ?>" target="_blank"
-                                    rel="noopener"><?= esc(parse_url($block->link()->value(), PHP_URL_HOST) ?: $block->link()->value()) ?></a>
+                        <?php if ($block->shared('link')->isNotEmpty()): ?>
+                            <li><a href="<?= $block->shared('link')->esc('attr') ?>" target="_blank"
+                                    rel="noopener"><?= esc(parse_url($block->shared('link')->value(), PHP_URL_HOST) ?: $block->shared('link')->value()) ?></a>
                             </li>
                         <?php endif ?>
                         <?php foreach ($attachments as $file): ?>

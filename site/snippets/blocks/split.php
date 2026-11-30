@@ -1,8 +1,8 @@
 <?php
 $index ??= 0;
-$side = $block->side()->or('auto')->value();
+$side = $block->shared('side')->or('auto')->value();
 $flip = $side === 'right' || ($side === 'auto' && $index % 2 === 1);
-$illustration = $block->illustration()->toFile();
+$illustration = $block->shared('illustration')->toFile();
 ?>
 <section class="section split-section<?= $flip ? ' split-section--flip' : '' ?>">
     <?php if ($illustration): ?>
@@ -18,9 +18,9 @@ $illustration = $block->illustration()->toFile();
             <?php if ($block->text()->isNotEmpty()): ?>
                 <?= $block->text() ?>
             <?php endif ?>
-            <?php if ($block->gallery()->isNotEmpty()): ?>
+            <?php if ($block->shared('gallery')->isNotEmpty()): ?>
                 <div class="section-gallery">
-                    <?php foreach ($block->gallery()->toFiles() as $file): ?>
+                    <?php foreach ($block->shared('gallery')->toFiles() as $file): ?>
                         <?= snippet('illustration', ['file' => $file]) ?>
                     <?php endforeach ?>
                     <button class="section-gallery-close" type="button">
