@@ -85,6 +85,12 @@ a:focus-visible {
     padding: 32px 64px;
     pointer-events: none;
     z-index: 9999;
+    transition: transform 0.4s ease;
+    transition-delay: 0.2s;
+}
+
+.nav.nav-hidden {
+    transform: translateY(-100%);
 }
 
 .nav-wrapper {
@@ -195,7 +201,7 @@ a:focus-visible {
     max-width: 80px;
     height: auto;
     -o-object-fit: cover;
-       object-fit: cover;
+    object-fit: cover;
     aspect-ratio: 1 / 1;
     stroke: var(--color-black);
     stroke-width: 2px;
@@ -840,25 +846,29 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     display: block;
 }
 
-.footer {
-    position: relative;
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    font-size: 14px;
-    letter-spacing: 0.08em;
-    padding: 32px 64px;
-    border-top: 1px solid var(--color-black);
-    background: var(--color-white);
-    z-index: 1;
-}
-
-/* Padding (not margin) so ScrollSmoother counts the space in the content height */
 #smooth-content {
     padding-bottom: var(--banner-height, 0px);
 }
 
+.footer {
+    width: calc(100% - 128px);
+    position: relative;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    margin: 0 auto;
+    background: var(--color-white);
+    z-index: 1;
+}
+
 .footer-wrapper {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 32px 0;
+    border-top: 1px solid var(--color-black);
+}
+
+.footer-links {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
@@ -924,13 +934,6 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     }
 
     .index-section {
-        padding-left: 32px;
-        padding-right: 32px;
-    }
-
-    .footer {
-        -moz-column-gap: 112px;
-        column-gap: 112px;
         padding-left: 32px;
         padding-right: 32px;
     }
@@ -1142,10 +1145,14 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     }
 
     .footer {
+        width: calc(100% - 48px);
+    }
+
+    .footer-wrapper {
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
-        padding: 32px 24px 88px;
+        padding-bottom: 88px;
     }
 
     .footer-contacts {
@@ -1153,7 +1160,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
         align-items: flex-start;
     }
 
-    .footer-wrapper {
+    .footer-links {
         flex-direction: column;
         gap: 8px;
     }
@@ -1177,7 +1184,7 @@ body:has(.slideshow-banner:not([hidden])) .menu {
     }
 
     .slideshow-banner-track {
-    animation: none;
+        animation: none;
     }
 
     .slideshow-banner-group[aria-hidden] {
